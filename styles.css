@@ -227,7 +227,7 @@ body.locked .chapter-dots {
   position: relative;
   z-index: 5;
   min-height: 100vh;
-  padding: 6.5rem 1.5rem;
+  padding: 4.5rem 1.5rem 2.5rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -282,7 +282,7 @@ body.locked .chapter-dots {
 }
 
 .advance-wrap {
-  margin-top: 3.5rem;
+  margin-top: 2rem;
   display: flex;
   justify-content: center;
 }
@@ -713,37 +713,37 @@ body.locked .chapter-dots {
 
 .polaroid-art {
   position: relative;
-  height: 118px;
+  height: 155px;
   border-radius: 10px;
-  margin-bottom: 1.15rem;
-  padding: 0.9rem;
+  margin-bottom: 0.95rem;
+  overflow: hidden;
+  background: var(--navy);
+}
+
+.polaroid-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.polaroid-photo--portrait {
+  object-position: center 18%;
+}
+
+.polaroid-card:hover .polaroid-photo {
+  transform: scale(1.05);
+}
+
+.polaroid-overlay {
+  position: absolute;
+  inset: 0;
+  padding: 0.75rem 0.85rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background: linear-gradient(135deg, var(--navy), #1e376d);
-}
-
-.polaroid-art--teal {
-  background: linear-gradient(135deg, var(--teal), #005c58);
-}
-
-.polaroid-art--gold {
-  background: linear-gradient(135deg, #d89b16, #b97d08);
-}
-
-.polaroid-art--light {
-  background: linear-gradient(135deg, #f8fafc, #e8f1f5);
-  border: 1px solid rgba(19, 35, 71, 0.1);
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-}
-
-.polaroid-project-logo {
-  max-width: 145px;
-  max-height: 54px;
-  width: auto;
-  object-fit: contain;
+  background: linear-gradient(180deg, rgba(19, 35, 71, 0.45) 0%, transparent 45%, rgba(11, 23, 51, 0.72) 100%);
 }
 
 .polaroid-num {
@@ -786,16 +786,17 @@ body.locked .chapter-dots {
 }
 
 /* =========================================================
-   SECCIÓN 4: EL CUERPO DE LA CARTA
+   SECCIÓN 4: EL CUERPO DE LA CARTA (AJUSTADO A 100VH)
 ========================================================= */
 .section--letter {
   background: #ffffff;
+  padding: 3.75rem 1.5rem 2rem;
 }
 
 .letter-paper {
   position: relative;
   overflow: hidden;
-  padding: clamp(2.25rem, 5vw, 4rem);
+  padding: clamp(1.35rem, 2.8vw, 2.1rem) clamp(1.75rem, 4vw, 3rem);
   border-radius: var(--radius-lg);
   background: #ffffff;
   border: 1px solid rgba(19, 35, 71, 0.1);
@@ -807,33 +808,38 @@ body.locked .chapter-dots {
   top: 0;
   left: 0;
   right: 0;
-  height: 8px;
+  height: 7px;
   background: linear-gradient(90deg, var(--navy) 0%, var(--teal) 55%, var(--gold) 100%);
+}
+
+.letter-paper__header .section-kicker {
+  margin-bottom: 0.35rem;
 }
 
 .letter-paper__header h2 {
   font-family: var(--font-sans);
-  font-size: clamp(1.45rem, 3vw, 1.95rem);
+  font-size: clamp(1.15rem, 2.2vw, 1.5rem);
   font-weight: 800;
   font-style: italic;
+  line-height: 1.25;
   color: var(--navy);
-  margin: 0 0 1.5rem;
+  margin: 0 0 0.85rem;
 }
 
 .letter-paper__body p {
-  font-size: 1.08rem;
-  line-height: 1.8;
+  font-size: 0.96rem;
+  line-height: 1.55;
   color: #29384d;
-  margin: 0 0 1.25rem;
+  margin: 0 0 0.65rem;
 }
 
 .drop-cap::first-letter {
   float: left;
   font-family: var(--font-sans);
-  font-size: 3.4rem;
+  font-size: 2.55rem;
   line-height: 0.85;
-  padding-right: 0.65rem;
-  padding-top: 0.15rem;
+  padding-right: 0.55rem;
+  padding-top: 0.1rem;
   color: var(--teal);
   font-weight: 800;
 }
@@ -842,20 +848,25 @@ body.locked .chapter-dots {
   text-align: center;
   color: var(--gold);
   letter-spacing: 0.3em;
-  margin: 1rem 0;
+  margin: 0.45rem 0;
   font-weight: 700;
+  font-size: 0.85rem;
 }
 
 .letter-quote {
-  margin: 1.5rem 0;
-  padding: 1.1rem 1.5rem;
+  margin: 0.85rem 0;
+  padding: 0.75rem 1.2rem;
   border-left: 4px solid var(--teal);
   border-radius: 0 12px 12px 0;
   background: rgba(0, 123, 118, 0.06);
   font-style: italic;
   font-weight: 600;
-  font-size: 1.2rem;
+  font-size: 1.05rem;
   color: var(--navy);
+}
+
+.section--letter .advance-wrap {
+  margin-top: 1.35rem;
 }
 
 /* =========================================================
