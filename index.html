@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Luis Ángel y La Solución — Navidad 2026 | SumaQ Mar</title>
+  <link rel="icon" type="image/png" href="guidelines/logos/LOGO%20POSITIVO@144x-8%20(1).png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="locked">
+  <!-- Capas de ambiente fijo: nieve y partículas de celebración -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+
+  <!-- Barra de progreso superior -->
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="progress-bar"></div>
+  </div>
+
+  <!-- Logo oficial fijo arriba a la izquierda -->
+  <a href="#sec-gift" class="top-brand" aria-label="SumaQ Mar Soluciones Empresariales">
+    <img src="guidelines/logos/LOGO%20VERSI%C3%93N%20HORIZONTAL@144x-8.png" alt="SumaQ Mar Soluciones Empresariales" />
+  </a>
+
+  <!-- Controles flotantes -->
+  <header class="floating-ui">
+    <button
+      id="music-toggle"
+      class="ui-pill"
+      type="button"
+      aria-label="Activar o silenciar música navideña"
+      title="Música ambiental"
+    >
+      <span class="ui-pill__icon" id="music-icon">♪</span>
+      <span class="ui-pill__text" id="music-label">Música ambiental: Activar</span>
+    </button>
+
+    <nav class="chapter-dots" id="chapter-dots" aria-label="Secciones de la carta">
+      <button class="dot is-active" data-target="sec-gift" title="Portada"></button>
+      <button class="dot" data-target="sec-prologue" title="Introducción"></button>
+      <button class="dot" data-target="sec-memories" title="Caminos compartidos"></button>
+      <button class="dot" data-target="sec-letter" title="La Carta"></button>
+      <button class="dot" data-target="sec-wishes" title="Buenos Deseos"></button>
+      <button class="dot" data-target="sec-tree" title="Luces de Navidad"></button>
+      <button class="dot" data-target="sec-closing" title="Cierre"></button>
+    </nav>
+  </header>
+
+  <main id="experience">
+    <!-- =========================================================
+         SECCIÓN 1: PORTADA / EL REGALO DE NAVIDAD (HERO — 100VH)
+    ========================================================== -->
+    <section id="sec-gift" class="section section--hero is-unlocked" data-step="0">
+      <!-- Olas y rama navideña estilo flyer oficial SumaQ Mar -->
+      <svg class="brand-wave brand-wave--top" viewBox="0 0 600 180" fill="none" aria-hidden="true">
+        <path d="M180 0C280 70 430 120 600 135V0H180Z" fill="#132347"/>
+        <path d="M210 0C310 62 455 106 600 118V95C465 82 330 42 240 0H210Z" fill="#007B76"/>
+        <path d="M165 0C275 78 425 130 600 146V138C430 123 282 72 182 0H165Z" fill="#E8AA22"/>
+        <!-- Esferas navideñas doradas y turquesas -->
+        <line x1="485" y1="0" x2="485" y2="54" stroke="#E8AA22" stroke-width="1.5"/>
+        <circle cx="485" cy="68" r="16" fill="url(#goldBall)"/>
+        <line x1="540" y1="0" x2="540" y2="82" stroke="#E8AA22" stroke-width="1.5"/>
+        <circle cx="540" cy="96" r="14" fill="url(#tealBall)"/>
+        <line x1="425" y1="0" x2="425" y2="38" stroke="#E8AA22" stroke-width="1.5"/>
+        <circle cx="425" cy="50" r="12" fill="url(#goldBall)"/>
+        <defs>
+          <radialGradient id="goldBall" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#FFE694"/>
+            <stop offset="100%" stop-color="#C88D16"/>
+          </radialGradient>
+          <radialGradient id="tealBall" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#4FD1C5"/>
+            <stop offset="100%" stop-color="#006662"/>
+          </radialGradient>
+        </defs>
+      </svg>
+
+      <svg class="brand-wave brand-wave--bottom" viewBox="0 0 1440 120" fill="none" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 120H1440V32C1120 98 540 105 0 65V120Z" fill="#132347"/>
+        <path d="M0 78C460 112 1040 94 1440 20V42C1020 108 460 120 0 92V78Z" fill="#007B76"/>
+        <path d="M0 70C460 106 1040 86 1440 14V21C1040 92 460 112 0 76V70Z" fill="#E8AA22"/>
+      </svg>
+
+      <div class="hero-content">
+        <!-- Logo oficial SumaQ Mar + Logo oficial La Solución -->
+        <div class="hero-brand-row fade-in-up">
+          <img
+            class="hero-logo"
+            src="guidelines/logos/LOGO%20VERSI%C3%93N%20HORIZONTAL@144x-8.png"
+            alt="SumaQ Mar Soluciones Empresariales"
+          />
+          <span class="alliance-sep" aria-hidden="true"></span>
+          <img
+            class="hero-logo hero-logo--partner"
+            src="guidelines/logos/LASOLUCI%C3%93N%20-%20LOGO@4x.png"
+            alt="La Solución Inmobiliaria y Constructora"
+          />
+        </div>
+
+        <p class="eyebrow fade-in-up">
+          Para Luis Ángel y todo el equipo de La Solución<br />
+          <span>Navidad 2026 — De parte de SumaQ Mar</span>
+        </p>
+
+        <h1 class="hero-title fade-in-up delay-1">
+          <span class="hero-title__top">Para ustedes,</span>
+          <span class="pill-headline pill-headline--teal">con todo nuestro aprecio</span>
+        </h1>
+        <div class="gold-bar fade-in-up delay-1"></div>
+
+        <!-- Caja de regalo 3D estilo SumaQ Mar (Azul marino + Dorado) -->
+        <div class="gift-stage">
+          <div class="gift-shine" id="gift-shine" aria-hidden="true"></div>
+          <div class="gift-aura" aria-hidden="true"></div>
+
+          <button
+            id="gift-box"
+            class="gift-box"
+            type="button"
+            aria-label="Abrir carta"
+          >
+            <span class="gift-tag">Navidad 2026 ✨</span>
+
+            <span class="gift-lid">
+              <span class="gift-bow">
+                <span class="bow-loop bow-loop--left"></span>
+                <span class="bow-loop bow-loop--right"></span>
+                <span class="bow-knot"></span>
+              </span>
+              <span class="gift-lid__ribbon"></span>
+            </span>
+
+            <span class="gift-body">
+              <span class="gift-body__ribbon-v"></span>
+              <span class="gift-body__ribbon-h"></span>
+              <span class="gift-sparkles" aria-hidden="true">✦ ✧ ✦</span>
+            </span>
+          </button>
+        </div>
+
+        <p class="tap-hint" id="tap-hint">
+          <span class="tap-hint__pulse"></span>
+          [ Abrir carta ] — Haz clic en el regalo
+        </p>
+
+        <div class="post-open-cta" id="post-open-cta" hidden>
+          <p class="opened-message">
+            <span class="pill-mini pill-mini--gold">¡Feliz Navidad</span>
+            <span class="pill-mini pill-mini--navy">y próspero Año Nuevo!</span>
+          </p>
+          <button class="btn-advance" data-next="sec-prologue" type="button">
+            <span>Desliza suavemente hacia abajo</span>
+            <span class="btn-advance__arrow">↓</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 2: INTRODUCCIÓN / EL PORQUÉ DE ESTA CARTA
+    ========================================================== -->
+    <section id="sec-prologue" class="section section--prologue" data-step="1">
+      <div class="container container--narrow reveal-block">
+        <span class="section-kicker">Introducción · El porqué de esta carta</span>
+        <h2 class="section-title">
+          “Antes de que termine diciembre y empiece la prisa de un nuevo año, quisimos hacer una pausa para agradecerles.”
+        </h2>
+        <div class="gold-bar gold-bar--center"></div>
+        <p class="lead-text">
+          Porque las alianzas que valen la pena no solo se miden en metas cumplidas,
+          sino en la confianza y el cariño con que se construyen.
+          Tómense un minuto para leer esto con calma.
+        </p>
+
+        <div class="advance-wrap">
+          <button class="btn-advance" data-next="sec-memories" type="button">
+            <span>Mirar atrás</span>
+            <span class="btn-advance__arrow">↓</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 3: MIRADA ATRÁS / RECUERDOS COMPARTIDOS (POLAROIDS)
+    ========================================================== -->
+    <section id="sec-memories" class="section section--memories" data-step="2">
+      <div class="container reveal-block">
+        <span class="section-kicker">Mirada atrás · Recuerdos compartidos</span>
+        <h2 class="section-title">
+          Un año de <span class="pill-headline pill-headline--navy">caminos compartidos</span>
+        </h2>
+        <p class="section-intro">
+          Cuatro momentos que resumen lo que logramos juntos durante este 2026.
+        </p>
+
+        <div class="polaroid-grid">
+          <article class="polaroid-card polaroid-card--1">
+            <div class="polaroid-frame">
+              <div class="polaroid-art">
+                <span class="polaroid-num">01</span>
+                <span class="polaroid-tag">El punto de partida</span>
+              </div>
+              <h3>“La confianza desde el primer día”</h3>
+              <p>
+                Gracias por abrirnos las puertas y creer en una visión en común para seguir creciendo en Ica.
+              </p>
+            </div>
+          </article>
+
+          <article class="polaroid-card polaroid-card--2">
+            <div class="polaroid-frame">
+              <div class="polaroid-art polaroid-art--teal">
+                <span class="polaroid-num">02</span>
+                <span class="polaroid-tag">Trabajo en equipo</span>
+              </div>
+              <h3>“Cada campaña, cada meta”</h3>
+              <p>
+                Detrás de cada flyer, cada asesoría y cada visita guiada, hubo coordinación, esfuerzo y ganas de hacer las cosas bien.
+              </p>
+            </div>
+          </article>
+
+          <article class="polaroid-card polaroid-card--3">
+            <div class="polaroid-frame">
+              <div class="polaroid-art polaroid-art--light">
+                <img
+                  class="polaroid-project-logo"
+                  src="guidelines/logos/PLANICIE%20-%20LOGO@4x.png"
+                  alt="Planicie Condominio Campestre"
+                />
+                <span class="polaroid-tag polaroid-tag--dark">Proyectos con propósito</span>
+              </div>
+              <h3>“Impulsando sueños reales”</h3>
+              <p>
+                Ver cómo proyectos como Planicie siguen tomando forma y llegando a más familias nos llena de orgullo.
+              </p>
+            </div>
+          </article>
+
+          <article class="polaroid-card polaroid-card--4">
+            <div class="polaroid-frame">
+              <div class="polaroid-art polaroid-art--gold">
+                <span class="polaroid-num">04</span>
+                <span class="polaroid-tag">El motor humano</span>
+              </div>
+              <h3>“El valor de la familia”</h3>
+              <p>
+                Porque al final del día, todo lo que construimos tiene sentido cuando pensamos en los recuerdos que las familias crearán en su nuevo hogar.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="advance-wrap">
+          <button class="btn-advance" data-next="sec-letter" type="button">
+            <span>Leer la carta</span>
+            <span class="btn-advance__arrow">↓</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 4: EL CUERPO DE LA CARTA (LA LECTURA PRINCIPAL)
+    ========================================================== -->
+    <section id="sec-letter" class="section section--letter" data-step="3">
+      <div class="container container--narrow reveal-block">
+        <div class="letter-paper">
+          <div class="letter-paper__wave" aria-hidden="true"></div>
+
+          <header class="letter-paper__header">
+            <span class="section-kicker">De SumaQ Mar para ustedes</span>
+            <h2>Estimado Luis Ángel y todo el equipo de La Solución:</h2>
+          </header>
+
+          <div class="letter-paper__body">
+            <p class="drop-cap">
+              Dicen que diciembre es el mes más bonito del año, y no solo por las luces o los brindis,
+              sino porque nos invita a mirar atrás con gratitud y reconocer a quienes caminaron a nuestro lado.
+            </p>
+
+            <div class="letter-sep" aria-hidden="true">— · —</div>
+
+            <p>
+              Este año nos dejó muchos aprendizajes, retos y satisfacciones. En cada etapa comprobamos que
+              cuando dos equipos reman en la misma dirección, los resultados llegan con más fuerza y propósito.
+            </p>
+
+            <div class="letter-sep" aria-hidden="true">— · —</div>
+
+            <blockquote class="letter-quote">
+              “Gracias por ser parte de este camino y por confiar en SumaQ Mar.”
+            </blockquote>
+
+            <div class="letter-sep" aria-hidden="true">— · —</div>
+
+            <p>
+              Detrás de cada contrato firmado y de cada terreno entregado hay horas de dedicación, llamadas,
+              ideas compartidas y el compromiso sincero de acercar oportunidades reales a más familias iqueñas.
+            </p>
+            <p>
+              Hoy no queremos hablar de metas ni de campañas. Hoy solo queremos celebrar su trabajo,
+              su energía y la gran calidad humana que caracteriza a todo su equipo.
+            </p>
+          </div>
+        </div>
+
+        <div class="advance-wrap">
+          <button class="btn-advance" data-next="sec-wishes" type="button">
+            <span>Descubrir nuestros deseos</span>
+            <span class="btn-advance__arrow">↓</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 5: LOS BUENOS DESEOS (6 TARJETAS FLIP 3D)
+    ========================================================== -->
+    <section id="sec-wishes" class="section section--wishes" data-step="4">
+      <div class="container reveal-block">
+        <span class="section-kicker">Para ustedes · 2027</span>
+        <h2 class="section-title">
+          Nuestros deseos para ustedes <span class="pill-headline pill-headline--teal">en estas fiestas</span>
+        </h2>
+        <p class="section-intro">
+          Toca cada tarjeta para darle la vuelta y descubrir el deseo que preparamos para todo el equipo.
+        </p>
+
+        <div class="wishes-grid">
+          <button class="wish-card" type="button" aria-pressed="false">
+            <span class="wish-card__inner">
+              <span class="wish-card__front">
+                <span class="wish-icon">🤝</span>
+                <strong>Alianza sólida</strong>
+                <small>Toca para abrir</small>
+              </span>
+              <span class="wish-card__back">
+                <p>
+                  Que sigamos creciendo hombro a hombro, sumando visión, confianza y grandes proyectos en Ica.
+                </p>
+              </span>
+            </span>
+          </button>
+
+          <button class="wish-card" type="button" aria-pressed="false">
+            <span class="wish-card__inner">
+              <span class="wish-card__front">
+                <span class="wish-icon">🏡</span>
+                <strong>Hogares con historia</strong>
+                <small>Toca para abrir</small>
+              </span>
+              <span class="wish-card__back">
+                <p>
+                  Que cada terreno y proyecto entregado siga transformándose en el sueño cumplido de muchas familias.
+                </p>
+              </span>
+            </span>
+          </button>
+
+          <button class="wish-card" type="button" aria-pressed="false">
+            <span class="wish-card__inner">
+              <span class="wish-card__front">
+                <span class="wish-icon">✨</span>
+                <strong>Salud y energía</strong>
+                <small>Toca para abrir</small>
+              </span>
+              <span class="wish-card__back">
+                <p>
+                  Que nunca les falte vitalidad, calma mental y entusiasmo para disfrutar cada nuevo desafío.
+                </p>
+              </span>
+            </span>
+          </button>
+
+          <button class="wish-card" type="button" aria-pressed="false">
+            <span class="wish-card__inner">
+              <span class="wish-card__front">
+                <span class="wish-icon">🚀</span>
+                <strong>Metas superadas</strong>
+                <small>Toca para abrir</small>
+              </span>
+              <span class="wish-card__back">
+                <p>
+                  Que el 2027 traiga campañas memorables, cierres exitosos y nuevas oportunidades para todo La Solución.
+                </p>
+              </span>
+            </span>
+          </button>
+
+          <button class="wish-card" type="button" aria-pressed="false">
+            <span class="wish-card__inner">
+              <span class="wish-card__front">
+                <span class="wish-icon">🥂</span>
+                <strong>Alegría compartida</strong>
+                <small>Toca para abrir</small>
+              </span>
+              <span class="wish-card__back">
+                <p>
+                  Que abunden las celebraciones en equipo, las risas sinceras y el orgullo por el trabajo bien hecho.
+                </p>
+              </span>
+            </span>
+          </button>
+
+          <button class="wish-card" type="button" aria-pressed="false">
+            <span class="wish-card__inner">
+              <span class="wish-card__front">
+                <span class="wish-icon">❤️</span>
+                <strong>Unión familiar</strong>
+                <small>Toca para abrir</small>
+              </span>
+              <span class="wish-card__back">
+                <p>
+                  Que esta Navidad abracen a quienes más aman y recarguen el corazón para todo lo bueno que viene.
+                </p>
+              </span>
+            </span>
+          </button>
+        </div>
+
+        <div class="advance-wrap">
+          <button class="btn-advance" data-next="sec-tree" type="button">
+            <span>Encender las luces</span>
+            <span class="btn-advance__arrow">↓</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 6: EL ÁRBOL DE LOS DESEOS (ESFERAS INTERACTIVAS)
+    ========================================================== -->
+    <section id="sec-tree" class="section section--tree" data-step="5">
+      <div class="container container--narrow reveal-block">
+        <span class="section-kicker">Constelación navideña · SumaQ Mar</span>
+        <h2 class="section-title">Enciendan las esferas del árbol</h2>
+        <p class="section-intro">
+          Hagan clic en cada esfera para iluminar el árbol y descubrir un mensaje especial para el equipo.
+        </p>
+
+        <div class="tree-widget">
+          <div class="tree-star" id="tree-star" title="Estrella de Navidad">★</div>
+
+          <div class="ornaments-rack" id="ornaments-rack">
+            <button class="ornament" data-msg="Gracias por su entrega en cada visita y asesoría." type="button">1</button>
+            <button class="ornament" data-msg="Planicie y todo lo que viene brillarán aún más en 2027." type="button">2</button>
+            <button class="ornament" data-msg="El éxito de un equipo empieza en la calidad de su gente." type="button">3</button>
+            <button class="ornament" data-msg="Que nunca falten las buenas ideas ni las ganas de innovar." type="button">4</button>
+            <button class="ornament" data-msg="Ica sigue creciendo gracias a personas comprometidas como ustedes." type="button">5</button>
+            <button class="ornament" data-msg="¡Por un 2027 lleno de logros compartidos!" type="button">6</button>
+          </div>
+
+          <div class="ornament-message-box" id="ornament-message-box">
+            Toca cualquier esfera para encenderla ✨
+          </div>
+
+          <div class="personal-wish">
+            <label for="personal-wish-input">Escriban un deseo de equipo para este 2027:</label>
+            <div class="personal-wish__row">
+              <input
+                id="personal-wish-input"
+                type="text"
+                maxlength="120"
+                placeholder="Ej: Que cumplamos todas nuestras metas juntos..."
+              />
+              <button id="save-wish-btn" class="btn-secondary" type="button">
+                Lanzar al cielo 🎆
+              </button>
+            </div>
+            <p class="saved-wish-feedback" id="saved-wish-feedback"></p>
+          </div>
+        </div>
+
+        <div class="advance-wrap">
+          <button class="btn-advance" data-next="sec-closing" type="button">
+            <span>Ir a la despedida</span>
+            <span class="btn-advance__arrow">↓</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 7: CIERRE, LOGOTIPO OFICIAL Y POSTDATA
+    ========================================================== -->
+    <section id="sec-closing" class="section section--closing" data-step="6">
+      <div class="container container--narrow reveal-block">
+        <div class="closing-logo-wrap">
+          <img
+            class="closing-logo"
+            src="guidelines/logos/LOGO%20POSITIVO@144x-8%20(1).png"
+            alt="SumaQ Mar Soluciones Empresariales"
+          />
+          <span class="alliance-sep alliance-sep--tall" aria-hidden="true"></span>
+          <img
+            class="closing-logo closing-logo--partner"
+            src="guidelines/logos/LASOLUCI%C3%93N%20-%20LOGO@4x.png"
+            alt="La Solución Inmobiliaria y Constructora"
+          />
+        </div>
+
+        <span class="section-kicker">Cierre</span>
+        <h2 class="closing-headline">
+          <span class="pill-headline pill-headline--gold">¡Feliz Navidad</span>
+          <span class="pill-headline pill-headline--navy">y próspero Año Nuevo!</span>
+        </h2>
+        <p class="closing-text">
+          Para Luis Ángel y cada integrante de La Solución: gracias por caminar junto a nosotros.
+          Que estas fiestas estén llenas de paz, gratitud y nuevos sueños por cumplir.
+        </p>
+
+        <div class="signature-block">
+          <span class="signature-script">Con todo nuestro aprecio,</span>
+          <span class="signature-name">El equipo de SumaQ Mar</span>
+          <span class="signature-date">Navidad 2026 · Ica, Perú</span>
+        </div>
+
+        <p class="postscript">
+          <strong>P.D.:</strong> Lo mejor de esta alianza es saber que apenas estamos comenzando. ¡Nos vemos en el 2027!
+        </p>
+
+        <div class="closing-actions">
+          <button id="replay-fireworks" class="btn-advance" type="button">
+            <span>Lanzar fuegos artificiales otra vez 🎆</span>
+          </button>
+          <button class="btn-secondary" data-next="sec-gift" type="button">
+            Volver arriba ↑
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

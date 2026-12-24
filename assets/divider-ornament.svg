@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 36" fill="none">
+  <line x1="8" y1="18" x2="118" y2="18" stroke="url(#gradLeft)" stroke-width="1"/>
+  <line x1="202" y1="18" x2="312" y2="18" stroke="url(#gradRight)" stroke-width="1"/>
+  <path d="M160 6L163 14L171 17L163 20L160 28L157 20L149 17L157 14L160 6Z" fill="#d9b878"/>
+  <circle cx="136" cy="18" r="2.5" fill="#efe0bc" fill-opacity="0.7"/>
+  <circle cx="184" cy="18" r="2.5" fill="#efe0bc" fill-opacity="0.7"/>
+  <defs>
+    <linearGradient id="gradLeft" x1="8" y1="18" x2="118" y2="18" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d9b878" stop-opacity="0"/>
+      <stop offset="1" stop-color="#d9b878" stop-opacity="0.8"/>
+    </linearGradient>
+    <linearGradient id="gradRight" x1="202" y1="18" x2="312" y2="18" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d9b878" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#d9b878" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+</svg>
