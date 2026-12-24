@@ -713,7 +713,10 @@ body.locked .chapter-dots {
 
 .polaroid-art {
   position: relative;
+  flex-shrink: 0;
+  width: 100%;
   height: 155px;
+  padding: 0;
   border-radius: 10px;
   margin-bottom: 0.95rem;
   overflow: hidden;
@@ -721,6 +724,8 @@ body.locked .chapter-dots {
 }
 
 .polaroid-photo {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
